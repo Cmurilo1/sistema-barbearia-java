@@ -33,4 +33,15 @@ public class Agendamento {
     public int getHorario() {
         return horario;
     }
+    public void setCliente(String cliente) {
+    this.cliente = cliente;
+}
+
+public void setServico(String servico) {
+    this.servico = servico;
+}
+
+public void setHorario(int horario) {
+    this.horario = horario;
+}
 }
