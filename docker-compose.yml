@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4.6
+    environment:
+      MYSQL_DATABASE: barbearia
+      MYSQL_USER: ${BARBEARIA_DB_USUARIO:?Configure o usuario}
+      MYSQL_PASSWORD: ${BARBEARIA_DB_SENHA:?Configure a senha}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configure a senha root}
+    ports:
+      - "127.0.0.1:${BARBEARIA_DB_PORTA:-3306}:3306"
+    volumes:
+      - dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" barbearia -e "SELECT 1"']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+volumes:
+  dados:

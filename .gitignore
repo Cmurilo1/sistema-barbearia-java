@@ -2,3 +2,4 @@ agendamentos.txt
 *.class
 lib/
 .env
+target/
